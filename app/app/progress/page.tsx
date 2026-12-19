@@ -1,15 +1,16 @@
 import { requireUser } from "@/lib/auth";
-import { exerciseResults, getStats, recentSessions } from "@/lib/queries";
+import { exerciseResults, getProfile, getStats, recentSessions } from "@/lib/queries";
 import { byId } from "@/lib/exercises";
 import { weekIndex } from "@/lib/stats";
 import { Sparkline, WeekBars } from "@/app/components/Charts";
+import StatTiles from "@/app/components/StatTiles";
 
 export const metadata = { title: "Progress" };
 const WEEK = 7 * 86400000;
 
 export default async function Progress() {
   const user = await requireUser();
-  const [results, stats, recent] = await Promise.all([exerciseResults(user.id), getStats(user.id), recentSessions(user.id)]);
+  const [results, stats, recent, profile] = await Promise.all([exerciseResults(user.id), getStats(user.id), recentSessions(user.id), getProfile(user.id)]);
   const now = Date.now();
   const weeks = Array.from({ length: 8 }, (_, i) => {
     const w = weekIndex(now) - (7 - i);
@@ -22,11 +23,8 @@ export default async function Progress() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-black tracking-tight">Your progress</h1>
-      <div className="grid grid-cols-3 gap-3">
-        {[["🔥", stats.streakWeeks, "week streak"], ["✅", stats.total, "workouts"], ["📅", stats.thisWeek, "this week"]].map(([i, n, l]) => (
-          <div key={String(l)} className="card !p-4 text-center"><p aria-hidden>{i}</p><p className="text-2xl font-black">{n}</p><p className="text-xs text-slate-500">{l}</p></div>))}
-      </div>
+      <h1 className="text-5xl font-extrabold">Your progress</h1>
+      <StatTiles streak={stats.streakWeeks} thisWeek={stats.thisWeek} perWeek={profile?.days_per_week ?? 3} total={stats.total} />
       <div className="card"><p className="mb-3 font-bold">Workouts per week</p><WeekBars weeks={weeks} /></div>
 
       <div className="card">

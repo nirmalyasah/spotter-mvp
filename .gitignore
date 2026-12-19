@@ -8,3 +8,7 @@ node_modules/
 .vercel/
 data/
 next-env.d.ts
+
+# your documents for the chatbot stay private (the repo is public)
+knowledge/*
+!knowledge/README.md

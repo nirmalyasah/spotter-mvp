@@ -12,7 +12,7 @@ export default function WelcomeClient({ name }: { name: string }) {
 
   return (
     <div className="space-y-5">
-      <div><h1 className="text-4xl font-black tracking-tight">Welcome, {name}! 🎉</h1><p className="mt-2 text-lg text-slate-600">You're in. Spotter is completely free and you can use every feature.</p></div>
+      <div><h1 className="text-5xl font-extrabold">Welcome, {name}!</h1><p className="mt-2 text-lg text-slate-600">You're in. Spotter is completely free and you can use every feature.</p></div>
       {code ? (
         <div className="card space-y-4 !p-5">
           <AccessCodeCard code={code} />

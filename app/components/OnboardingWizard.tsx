@@ -64,11 +64,11 @@ export default function OnboardingWizard({ initialAvailable }: { initialAvailabl
 
   return (
     <div className="card !p-5">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Step {chatDone ? "2 of 2" : `1 of 2 · question ${step + 1} of ${QUESTIONS.length}`}</p>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Step {chatDone ? "2 of 2" : `1 of 2 · question ${step + 1} of ${QUESTIONS.length}`}</p>
       {QUESTIONS.slice(0, Math.min(step + 1, QUESTIONS.length)).map((q, i) => (
         <div key={q.key}>
           <div className="mb-2 mr-8 rounded-2xl rounded-tl-sm bg-emerald-50 px-4 py-3 text-slate-800">{q.text}</div>
-          {answers[q.key] && <div className="mb-2 ml-8 rounded-2xl rounded-tr-sm bg-emerald-600 px-4 py-3 text-white">{answers[q.key]}</div>}
+          {answers[q.key] && <div className="mb-2 ml-8 rounded-2xl rounded-tr-sm bg-emerald-700 px-4 py-3 text-white">{answers[q.key]}</div>}
           {i === step && !chatDone && problem && <div className="notice mb-2">{problem}</div>}
         </div>
       ))}

@@ -12,7 +12,7 @@ export default async function Page() {
     <main className="mx-auto max-w-md px-4 py-6">
       <Logo />
       <div className="card mt-8 !p-6">
-        <h1 className="text-3xl font-black tracking-tight">Join Spotter, free</h1>
+        <h1 className="text-5xl font-extrabold">Join Spotter, free</h1>
         <p className="mb-5 mt-2 text-slate-600">Tell us your name and you're in. We'll build your plan in about two minutes.</p>
         <NameStart button="Let's go" />
       </div>

@@ -12,7 +12,7 @@ export default async function Coach() {
   const msgs = (await q<{ role: string; kind: string; content: string }>(`select role, kind, content from coach_messages where user_id = $1 order by id desc limit 30`, [user.id])).reverse();
   return (
     <div className="space-y-5">
-      <div><h1 className="text-3xl font-black tracking-tight">Spotter Coach</h1><p className="mt-1 text-slate-600">Ask about a machine, your form or your weights, or check why a lift has stalled.</p></div>
+      <div><h1 className="text-5xl font-extrabold">Spotter Coach</h1><p className="mt-1 text-slate-600">Ask about a machine, your form or your weights, or check why a lift has stalled.</p></div>
       <CoachClient initial={msgs} paid={access.paid} coachLeft={access.coachLeft} onWaitlist={waitlisted.length > 0} plusPrice={APP.plusPriceInr} />
     </div>
   );

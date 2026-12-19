@@ -1,6 +1,6 @@
 // Tiny dependency-free SVG charts.
 export function Sparkline({ points, width = 160, height = 48 }: { points: number[]; width?: number; height?: number }) {
-  if (points.length < 2) return <span className="text-xs text-slate-400">Needs 2+ sessions</span>;
+  if (points.length < 2) return <span className="text-xs text-slate-500">Needs 2+ sessions</span>;
   const min = Math.min(...points), max = Math.max(...points), span = max - min || 1, pad = 4;
   const xy = points.map((p, i) => [pad + (i * (width - pad * 2)) / (points.length - 1), height - pad - ((p - min) / span) * (height - pad * 2)]);
   return (
@@ -19,7 +19,7 @@ export function WeekBars({ weeks }: { weeks: { label: string; count: number }[] 
         <div key={w.label} className="flex flex-1 flex-col items-center gap-1">
           <span className="text-xs font-bold text-slate-600">{w.count || ""}</span>
           <div className={`w-full rounded-t-md ${w.count ? "bg-emerald-500" : "bg-slate-200"}`} style={{ height: `${Math.max(6, Math.round((w.count / max) * 84))}px` }} />
-          <span className="text-[10px] text-slate-400">{w.label}</span>
+          <span className="text-[10px] text-slate-500">{w.label}</span>
         </div>))}
     </div>
   );

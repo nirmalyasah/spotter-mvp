@@ -16,7 +16,7 @@ export default async function PlanPage() {
   const next = nextDayIndex(done, plan.days.length);
   return (
     <div className="space-y-5">
-      <div><h1 className="text-3xl font-black tracking-tight">Your plan</h1>
+      <div><h1 className="text-5xl font-extrabold">Your plan</h1>
         <p className="mt-1 text-slate-600">{profile.days_per_week} days a week, cycling through these {plan.days.length} workouts. Your next one is highlighted.</p></div>
       {plan.fallback && <p className="notice">This is the standard starter plan. <Link href="/onboarding" className="font-semibold underline">Rebuild it</Link> for a personalised one.</p>}
       <div className="grid gap-4 md:grid-cols-3">

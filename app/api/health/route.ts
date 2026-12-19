@@ -1,5 +1,6 @@
 import { q, databaseUrl } from "@/lib/db";
 import { aiConfigured } from "@/lib/ai";
+import { knowledgeConfigured } from "@/lib/pinecone";
 import { sessionSecretSource } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,6 @@ export async function GET() {
   return Response.json({
     ok: db && sessionSecretSource() !== "none", db, dbError,
     databaseAddressSet: !!databaseUrl(), sessionSecretSet: sessionSecretSource() !== "none", sessionSecretFrom: sessionSecretSource(),
-    ai: aiConfigured(), cron: !!process.env.CRON_SECRET,
+    ai: aiConfigured(), knowledge: knowledgeConfigured(), cron: !!process.env.CRON_SECRET,
   });
 }

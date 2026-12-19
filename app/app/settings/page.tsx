@@ -16,7 +16,7 @@ export default async function Settings() {
   const [profile, plan, access, waitlisted] = await Promise.all([getProfile(user.id), getPlan(user.id), getAccess(user.id, user.plan), q(`select 1 from waitlist where user_id = $1`, [user.id])]);
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-black tracking-tight">Settings</h1>
+      <h1 className="text-5xl font-extrabold">Settings</h1>
 
       <div className="card">
         <p className="font-bold">You</p>

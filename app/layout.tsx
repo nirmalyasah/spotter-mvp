@@ -1,5 +1,10 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+
+// Sporty type from the design system: Barlow Condensed for headlines, Barlow for reading text.
+const body = Barlow({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-barlow", display: "swap" });
+const display = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-barlow-condensed", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Spotter — your AI gym buddy", template: "%s · Spotter" },
@@ -11,7 +16,7 @@ export const viewport: Viewport = { themeColor: "#059669", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable}`}>
       <body>{children}</body>
     </html>
   );

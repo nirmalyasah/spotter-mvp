@@ -7,7 +7,7 @@ export default function Legal() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-6">
       <Logo />
-      <h1 className="mt-8 text-4xl font-black tracking-tight">Terms, privacy and disclaimer</h1>
+      <h1 className="mt-8 text-5xl font-extrabold">Terms, privacy and disclaimer</h1>
       <p className="mt-2 text-sm text-slate-500">Plain-language summary. Have this reviewed by a lawyer before a large public launch.</p>
       <div className="mt-8 space-y-8 text-slate-700 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900">
         <section><h2>Not medical advice</h2><p>Spotter gives general beginner fitness guidance. It is not a doctor, physiotherapist or certified trainer. Exercise has risks. If you feel pain, dizziness or anything unusual, stop and speak to a qualified professional. If you have a health condition, are pregnant, are under 18 or over 55, check with a professional before using any plan. Spotter will pause and ask you to do so when you tell it about these things.</p></section>

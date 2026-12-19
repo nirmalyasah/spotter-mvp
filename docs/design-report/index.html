@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotter Redesign Report</title>
+<meta name="claude:search" content="A before-and-after design report for the Spotter gym app website. It shows side-by-side screenshots of the old and new design on a phone and a desktop, lists what changed in typography, colour, icons, accessibility and layout, the bugs found by comparing screenshots, how it was tested, and what is still left to do. Also known as a redesign review or UI change log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: a calm report page. Wide before/after cards, tables for facts, colour only where it carries meaning. */
+  :root {
+    --bg: #f6f8f5;
+    --surface: #ffffff;
+    --text: #0f1f1a;
+    --muted: #4b5b54;
+    --border: #d9e0db;
+    --accent: #047857;
+    --accent-soft: #e3f4ec;
+    --energy: #c2410c;
+    --energy-soft: #fff1e6;
+    --before: #475569;
+    --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1613; --surface: #12211c; --text: #e8f1ec; --muted: #a3b5ac; --border: #25392f;
+      --accent: #34d399; --accent-soft: #123a2c; --energy: #fb923c; --energy-soft: #3a2314; --before: #94a3b8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1613; --surface: #12211c; --text: #e8f1ec; --muted: #a3b5ac; --border: #25392f;
+    --accent: #34d399; --accent-soft: #123a2c; --energy: #fb923c; --energy-soft: #3a2314; --before: #94a3b8;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; display: flex; flex-direction: column; gap: 56px; }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); font-weight: 700; }
+  h3 { font-size: 1.55rem; font-weight: 700; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--energy); outline-offset: 3px; border-radius: 4px; }
+  section { display: flex; flex-direction: column; gap: 20px; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 0.95rem; }
+  .tag { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .tag.before { background: color-mix(in srgb, var(--before) 16%, transparent); color: var(--before); }
+  .tag.after { background: var(--accent-soft); color: var(--accent); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.98rem; min-width: 560px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 0.8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .good { color: var(--accent); font-weight: 700; }
+  .bad { color: var(--energy); font-weight: 700; }
+  ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* before / after pairs */
+  .pair { display: flex; flex-direction: column; gap: 16px; }
+  .pair header { display: flex; flex-direction: column; gap: 6px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+  .shots.phone { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); justify-content: center; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  figcaption { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--muted); }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .change { background: var(--accent-soft); border-radius: 14px; padding: 16px 18px; }
+  .change strong { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .02em; }
+  .bugcard { border-left: 5px solid var(--energy); background: var(--energy-soft); border-radius: 0 14px 14px 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .kpi .big { font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kpi .big s { color: var(--before); text-decoration-thickness: 2px; font-weight: 600; margin-right: 8px; font-size: 1.8rem; }
+  .kpi span { color: var(--muted); font-size: 0.95rem; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+  footer { color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--border); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+
+  <section aria-labelledby="top">
+    <span class="tag after" style="align-self:flex-start">Design report</span>
+    <h1 id="top">Spotter redesign: before and after</h1>
+    <p class="lead">Spotter's website was restyled with the ui-ux-pro-max design skill. This report shows the old and new design side by side, lists every change, and records the problems the comparison uncovered.</p>
+    <div class="meta">
+      <span>Date: 9 December 2026</span>
+      <span>Before: commit <code>d20734b</code>, the version live on Vercel today</span>
+      <span>After: the working copy on this computer, not yet pushed</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="summary">
+    <h2 id="summary">Summary</h2>
+    <p class="lead">The new design keeps the emerald brand and adds the skill's sports typeface, an energy orange, real icons and a more motivating Today screen. It also fixes text contrast that was below the 4.5:1 accessibility standard.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="big"><s>23</s>0</div><span>emoji used as icons in the interface (lines of code)</span></div>
+      <div class="kpi"><div class="big"><s>3.8</s>5.5</div><span>contrast ratio of white text on green buttons (4.5 is the target)</span></div>
+      <div class="kpi"><div class="big"><s>2.6</s>4.8</div><span>contrast ratio of small grey captions on white</span></div>
+      <div class="kpi"><div class="big"><s>16</s>1</div><span>places using the low-contrast caption colour (the one left is on a dark card, where it passes)</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="method">
+    <h2 id="method">How the screenshots were made</h2>
+    <div class="panel">
+      <ul>
+        <li>The old design was rebuilt from git commit <code>d20734b</code>. The new design is the working copy. Both ran on this computer at the same time.</li>
+        <li>Each version got an identical test account, "Arjun", set up the same way: a standard starter plan, one finished workout, then six weeks of demo history for the Progress screen.</li>
+        <li>Phone screenshots are 375 × 812. Desktop screenshots are 1280 × 800.</li>
+        <li>The AI was switched off for these shots, so both show the standard starter plan. This does not affect the design.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare">
+    <h2 id="compare">Side by side</h2>
+
+    <div class="pair panel">
+      <header><h3>1. Landing page, desktop</h3></header>
+      <div class="shots">
+        <figure><figcaption><span class="tag before">Before</span>Light page, system font, green button</figcaption><img src="images/desktop-hero-before.jpg" alt="Old landing page hero on a desktop: light background, black bold headline, green Start free button and a white exercise card."></figure>
+        <figure><figcaption><span class="tag after">After</span>Dark hero, condensed headline, orange call-to-action</figcaption><img src="images/desktop-hero-after.jpg" alt="New landing page hero on a desktop: dark green background, large white condensed headline with the words what to do in orange, orange Start free button, and an exercise card sitting on orange and lime colour blocks."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong>
+        <ul>
+          <li>A dark, high-contrast hero with a bold condensed headline (Barlow Condensed). "What to do" is picked out in orange.</li>
+          <li>Orange is kept for the main call-to-action buttons, so they stand out from everything else.</li>
+          <li>The exercise card sits on geometric colour blocks and now shows "All sets done? Next time: 22.5 kg" to preview the weight progression.</li>
+          <li>Three trust points under the form: first 3 workouts free, no email or card, safety checks built in.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pair panel">
+      <header><h3>2. Landing page features, desktop</h3></header>
+      <div class="shots">
+        <figure><figcaption><span class="tag before">Before</span>Emoji used as icons</figcaption><img src="images/desktop-features-before.jpg" alt="Old features section on a dark background. Each feature card starts with a colourful emoji."></figure>
+        <figure><figcaption><span class="tag after">After</span>One consistent set of line icons</figcaption><img src="images/desktop-features-after.jpg" alt="New features section on a dark background. Each feature card starts with a white line icon on an orange square."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong>
+        <ul>
+          <li>Emoji, which look different on every phone, are replaced by matching line icons on orange tiles.</li>
+          <li>Card titles use the condensed headline font. Cards lift slightly when you hover over them.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pair panel">
+      <header><h3>3. Landing page, phone</h3></header>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Before</span></figcaption><img src="images/mobile-landing-before.jpg" alt="Old landing page on a phone: light background, bold headline, green Start free button."></figure>
+        <figure><figcaption><span class="tag after">After</span></figcaption><img src="images/mobile-landing-after.jpg" alt="New landing page on a phone: dark green hero, large condensed headline with the words what to do in orange, name box and an orange Start free button, then three check-mark trust points."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong> the same hero works on a small screen: bigger type, a full-width orange button, and a name box that is easy to read.</div>
+    </div>
+
+    <div class="pair panel">
+      <header><h3>4. Today screen</h3></header>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Before</span></figcaption><img src="images/mobile-today-before.jpg" alt="Old Today screen: greeting with a waving-hand emoji, three stat cards with flame, calendar and check emoji, and a bottom bar of emoji icons."></figure>
+        <figure><figcaption><span class="tag after">After</span></figcaption><img src="images/mobile-today-after.jpg" alt="New Today screen: large condensed greeting, a streak flame tile, a progress ring showing 1 of 3 workouts this week, a trophy tile, and a bottom bar of line icons with the current tab highlighted."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong>
+        <ul>
+          <li>A weekly progress ring fills as you work towards this week's goal and turns orange when you reach it.</li>
+          <li>A streak flame and a trophy tile replace the emoji. Numbers use the condensed display font.</li>
+          <li>The bottom navigation uses line icons, taller tap targets and a highlighted current tab.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pair panel">
+      <header><h3>5. Workout card</h3></header>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Before</span></figcaption><img src="images/mobile-workout-before.jpg" alt="Old workout card: Leg Extension, 15 kg 3 by 10, set-up steps, a tip with a light-bulb emoji, a set tracker and a green Set 2 done button."></figure>
+        <figure><figcaption><span class="tag after">After</span></figcaption><img src="images/mobile-workout-after.jpg" alt="New workout card: very large condensed Leg Extension title and 15 kg 3 by 10, set-up steps, and a Set 2 done button and a Couldn't finish this one button fixed above the bottom bar."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong>
+        <ul>
+          <li>The exercise name and the weight are much larger, so they can be read from a distance at the gym.</li>
+          <li>The Set done and Couldn't finish buttons stay fixed above the bottom bar, so the main action is always one tap away (see "Problems found" below).</li>
+          <li>The set tracker shows a check icon, the Set done button is taller (56 px), and finishing an exercise plays a short pop animation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pair panel">
+      <header><h3>6. Progress screen</h3></header>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Before</span></figcaption><img src="images/mobile-progress-before.jpg" alt="Old Progress screen: heading, three stat cards with emoji, a weekly bar chart and per-lift line charts."></figure>
+        <figure><figcaption><span class="tag after">After</span></figcaption><img src="images/mobile-progress-after.jpg" alt="New Progress screen: large condensed heading, streak flame, progress ring and trophy tiles, the same weekly bar chart and per-lift line charts."></figure>
+      </div>
+      <div class="change"><strong>What changed:</strong> the same stat tiles as Today, so the app feels consistent. The charts are unchanged, but their labels are darker and easier to read.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="bugs">
+    <h2 id="bugs">Problems found by comparing screenshots</h2>
+    <p class="lead">Both problems were mine, introduced by the redesign. Looking at real screenshots caught them, and both are now fixed.</p>
+
+    <div class="pair panel">
+      <div class="bugcard"><h3>The name box looked empty on the dark hero</h3>
+        <p>The text and the placeholder inherited white from the hero, on a white input, so a visitor typing their name would have seen nothing. <strong>Fix:</strong> the input now sets its own dark text and a grey placeholder. The "After" screenshots above already include this fix.</p></div>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Bug</span>Name box looks empty</figcaption><img src="images/bug-hero-input-invisible.jpg" alt="New landing page on a phone before the fix: the white name input shows no placeholder text."></figure>
+      </div>
+    </div>
+
+    <div class="pair panel">
+      <div class="bugcard"><h3>The main workout button fell below the fold</h3>
+        <p>The larger type pushed "Set done" off the bottom of a phone screen, where the old design showed it. At the gym, that tap should never need a scroll. <strong>Fix:</strong> the Set done and Couldn't finish buttons now stick above the bottom bar (shown in section 5).</p></div>
+      <div class="shots phone">
+        <figure><figcaption><span class="tag before">Bug</span>Button hidden below the screen edge</figcaption><img src="images/bug-workout-button-below-fold.jpg" alt="New workout card before the fix: the set tracker is visible but the Set done button is cut off at the bottom of the phone screen."></figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="changes">
+    <h2 id="changes">Every change, by area</h2>
+    <div class="panel scroll">
+      <table>
+        <thead><tr><th>Area</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr><td>Typography</td><td>System font for everything</td><td>Barlow Condensed for headlines and big numbers, Barlow for reading text. Self-hosted through Next.js, so no request goes to Google when someone visits.</td></tr>
+          <tr><td>Colour</td><td>Emerald and slate, light only</td><td>Emerald brand kept. An energy orange added for the call-to-action, the streak flame and highlights, with a darker orange for small text.</td></tr>
+          <tr><td>Icons</td><td>23 emoji used as icons</td><td>A new set of 22 line icons (<code>Icon.tsx</code>), all in one style.</td></tr>
+          <tr><td>Landing page</td><td>Light hero, then light sections with one dark features band</td><td>Dark hero with colour blocks, a real research figure ("12 of 40 beginner posts"), numbered steps, icon cards, check-mark pricing lists and a bold closing banner.</td></tr>
+          <tr><td>Today and Progress</td><td>Three emoji stat cards</td><td>Streak flame, a weekly progress ring and a trophy tile in one shared component (<code>StatTiles.tsx</code>).</td></tr>
+          <tr><td>Workout card</td><td>Medium-size title, buttons scroll away</td><td>Large title and weight, 56 px buttons that stay on screen, a pop animation when an exercise is finished.</td></tr>
+          <tr><td>Navigation</td><td>Emoji tabs, small labels</td><td>Line icons, a highlighted current tab, 56 px tap targets and 12 px labels.</td></tr>
+          <tr><td>Buttons</td><td>White on emerald-600 (3.8:1)</td><td>White on emerald-700 (5.5:1), a hover lift, and an orange variant for the main call-to-action.</td></tr>
+          <tr><td>Keyboard access</td><td>No visible focus style</td><td>An orange focus ring on every control, visible on light and dark backgrounds.</td></tr>
+          <tr><td>Motion</td><td>None</td><td>Short fade and pop animations that stop completely when a device asks for reduced motion.</td></tr>
+          <tr><td>Text contrast</td><td>Captions at 2.6:1</td><td>Captions at 4.8:1, and grey-on-grey set tracker labels raised from 4.3:1 to about 7:1.</td></tr>
+          <tr><td>Page structure</td><td>Headings in the body font</td><td>Headings use the display font through one base rule that utility classes can still override.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="skill">
+    <h2 id="skill">What the design skill recommended</h2>
+    <div class="panel scroll">
+      <table>
+        <thead><tr><th>Recommendation</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td>Bold, block-based style with geometric shapes and high contrast</td><td class="good">Adopted on the landing page</td></tr>
+          <tr><td>Barlow Condensed and Barlow for a sports and fitness feel</td><td class="good">Adopted</td></tr>
+          <tr><td>Energy orange with a success green</td><td class="good">Adopted as an accent. Emerald stays the brand colour.</td></tr>
+          <tr><td>Add gamification: "static design with no gamification" is flagged as a thing to avoid</td><td class="good">Adopted: streak flame, weekly ring, goal-hit colour change</td></tr>
+          <tr><td>Checklist: no emoji as icons, visible focus, reduced motion, 4.5:1 contrast, responsive</td><td class="good">All five addressed</td></tr>
+          <tr><td>Dark theme as the default</td><td class="bad">Not adopted. The app stays light for now.</td></tr>
+          <tr><td>Orange as the primary colour everywhere</td><td class="bad">Not adopted, to keep the Spotter brand</td></tr>
+          <tr><td>A JavaScript animation library for staggered motion</td><td class="bad">Not adopted. Plain CSS is enough and adds nothing to download.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="tested">
+    <h2 id="tested">How it was checked</h2>
+    <div class="panel">
+      <ul>
+        <li>Type check: clean.</li>
+        <li>Unit tests: 14 of 14 passed.</li>
+        <li>Production build: compiles and generates all 33 pages.</li>
+        <li>End-to-end checks: 66 of 67 passed. The one failure was caused by the AI key that stopped working, not by the design: with the AI unavailable the coach cannot answer, so the free-question counter never goes down.</li>
+        <li>Text contrast was measured with a calculation for each colour pair, not judged by eye.</li>
+        <li>The unit and end-to-end tests were last run before the two fixes at the end. Those fixes changed only styling and layout.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="todo">
+    <h2 id="todo">Still to do</h2>
+    <div class="panel">
+      <ul>
+        <li><strong>Not deployed.</strong> The live site still shows the old design until the changes are committed and pushed.</li>
+        <li><strong>Not yet reviewed on screen:</strong> Plan, Library, Coach, Settings and the setup chat. They share the new fonts, icons and colours but were not compared.</li>
+        <li><strong>Next.js security notice.</strong> The installed Next.js version has known advisories, and the local build ends with a security error. An upgrade should be checked before the next deploy.</li>
+        <li><strong>AI key.</strong> The OpenRouter key has stopped working, so AI features are off until a new key is added.</li>
+        <li><strong>Sticky workout buttons</strong> cover part of the set tracker until you scroll. Moving the tracker above the title would avoid that.</li>
+        <li><strong>No dark theme</strong> yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="files">
+    <h2 id="files">Files changed</h2>
+    <div class="panel">
+      <p><strong>New:</strong> <code>app/components/Icon.tsx</code>, <code>app/components/StatTiles.tsx</code></p>
+      <p><strong>Changed:</strong> <code>app/globals.css</code>, <code>app/layout.tsx</code>, <code>app/page.tsx</code>, <code>app/app/layout.tsx</code>, <code>app/components/NavLinks.tsx</code>, <code>TodayClient.tsx</code>, <code>WorkoutRunner.tsx</code>, <code>Logo.tsx</code>, <code>NameStart.tsx</code>, <code>SettingsClient.tsx</code>, <code>WelcomeClient.tsx</code>, <code>OnboardingWizard.tsx</code>, <code>Charts.tsx</code>, and the Progress, Library, Plan, Coach, Settings, Sign-up, Onboarding and Legal pages (heading sizes and icons).</p>
+      <p>The design skill itself is installed for this project only, in <code>.claude/skills/ui-ux-pro-max</code>.</p>
+    </div>
+  </section>
+
+  <footer>Report made on 9 December 2026. Screenshots are real captures of the two versions running side by side. The report and its images are saved in <code>docs/design-report/</code>.</footer>
+</main>
+</body>
+</html>

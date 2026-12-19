@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import WorkoutRunner, { type SessionView } from "./WorkoutRunner";
 import PlusSoon from "./PlusSoon";
+import Icon from "./Icon";
+import StatTiles from "./StatTiles";
 
 type Props = {
   name: string; summary: string; welcome: string; fallback: boolean; preview: string[]; dayNumber: number;
@@ -47,24 +49,21 @@ export default function TodayClient(p: Props) {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-3xl font-black tracking-tight">Hi {p.name} 👋</h1>
+        <h1 className="text-5xl font-extrabold">Hi {p.name}</h1>
         <p className="mt-1 text-slate-600">{stats.total === 0 ? "Ready for your first workout? Let's go." : stats.daysSince >= 3 ? "Good to see you. Let's ease back in." : "Here's what's next."}</p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
-        {[["🔥", `${stats.streakWeeks}`, "week streak"], ["📅", `${stats.thisWeek}/${stats.daysPerWeek}`, "this week"], ["✅", `${stats.total}`, "workouts"]].map(([i, n, l]) => (
-          <div key={l} className="card !p-4 text-center"><p className="text-xl" aria-hidden>{i}</p><p className="text-2xl font-black">{n}</p><p className="text-xs text-slate-500">{l}</p></div>))}
-      </div>
+      <StatTiles streak={stats.streakWeeks} thisWeek={stats.thisWeek} perWeek={stats.daysPerWeek} total={stats.total} />
 
       {p.fallback && <p className="notice">This is a <b>standard starter plan</b>. The AI wasn't available when it was built, so it isn't personalised. You can rebuild it in Settings.</p>}
 
       {!access.paid && !locked && (
-        <p className="notice !bg-emerald-50 !text-emerald-900 !ring-emerald-200">🎁 <b>Free try-out:</b> {access.workoutsLeft} of your {access.freeWorkouts} free workouts left. Spotter Plus for daily users is coming soon.</p>
+        <p className="notice !bg-emerald-50 !text-emerald-900 !ring-emerald-200"><Icon name="star" className="mr-1.5 inline h-4 w-4 align-text-bottom" /><b>Free try-out:</b> {access.workoutsLeft} of your {access.freeWorkouts} free workouts left. Spotter Plus for daily users is coming soon.</p>
       )}
 
       {locked ? (
         <div className="card ring-2 ring-emerald-400">
-          <span className="chip">Free try-out complete 🎉</span>
+          <span className="chip"><Icon name="trophy" className="h-3.5 w-3.5" /> Free try-out complete</span>
           <p className="mt-3 text-xl font-extrabold">You've done your {access.freeWorkouts} free workouts. Nice work!</p>
           <p className="mt-2 text-slate-600">Spotter Plus is the version for people who train every day: unlimited workouts, automatic weight progression, comeback sessions, the plateau check and an unlimited AI coach. It's planned at ₹{access.plusPrice}/month and it's <b>coming soon</b>. It isn't on sale yet and nothing is charged.</p>
           <div className="mt-4"><PlusSoon initialJoined={p.onWaitlist} label="Join the Plus waitlist" /></div>
@@ -72,7 +71,7 @@ export default function TodayClient(p: Props) {
         </div>
       ) : p.comeback ? (
         <div className="card ring-2 ring-emerald-400">
-          <div className="flex items-center gap-2"><span className="chip">Welcome back</span><span className="text-xs text-slate-400">{p.comeback.ai ? "written by AI" : "standard message"}</span></div>
+          <div className="flex items-center gap-2"><span className="chip">Welcome back</span><span className="text-xs text-slate-500">{p.comeback.ai ? "written by AI" : "standard message"}</span></div>
           <p className="mt-3 text-lg font-semibold">{p.comeback.message}</p>
           <p className="mt-2 text-sm text-slate-500">You've been away {p.comeback.daysMissed} days. Today is a shorter, lighter session: 2 exercises at about 80% of your weight.</p>
           <button className="btn btn-primary mt-4 w-full" onClick={start} disabled={busy}>{busy ? "Loading…" : "Start my comeback session"}</button>
@@ -87,7 +86,7 @@ export default function TodayClient(p: Props) {
         </div>
       ) : (
         <div className="card">
-          <div className="flex items-center justify-between"><span className="chip">Day {p.dayNumber}</span><span className="text-xs text-slate-400">about 35 minutes</span></div>
+          <div className="flex items-center justify-between"><span className="chip">Day {p.dayNumber}</span><span className="text-xs text-slate-500">about 35 minutes</span></div>
           <p className="mt-3 text-2xl font-extrabold">Today's workout</p>
           <ol className="mt-3 space-y-1.5">{p.preview.map((n, i) => <li key={n} className="flex gap-3 text-slate-700"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">{i + 1}</span>{n}</li>)}</ol>
           <button className="btn btn-primary mt-5 w-full text-lg" onClick={start} disabled={busy}>{busy ? "Loading…" : "Start workout"}</button>
@@ -97,7 +96,7 @@ export default function TodayClient(p: Props) {
 
       {p.summary && !p.fallback && (
         <div className="card">
-          <p className="text-xs font-semibold text-slate-400">HERE'S WHAT SPOTTER UNDERSTOOD <span className="chip ml-1">written by AI</span></p>
+          <p className="text-xs font-semibold text-slate-500">HERE'S WHAT SPOTTER UNDERSTOOD <span className="chip ml-1">written by AI</span></p>
           <p className="mt-2 text-slate-700">{p.summary}</p><p className="mt-1 text-slate-700">{p.welcome}</p>
         </div>
       )}

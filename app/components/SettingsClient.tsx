@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EXERCISES } from "@/lib/exercises";
 import AccessCodeCard from "./AccessCodeCard";
+import Icon from "./Icon";
 
 export default function SettingsClient({ available, hasProfile, demo, isPlus }: { available: string[]; hasProfile: boolean; demo: boolean; isPlus: boolean }) {
   const router = useRouter();
@@ -39,7 +40,7 @@ export default function SettingsClient({ available, hasProfile, demo, isPlus }: 
   return (
     <>
       <div className="card">
-        <p className="font-bold">🔑 Your access code</p>
+        <p className="flex items-center gap-2 font-bold"><Icon name="key" className="h-5 w-5 text-energy-dark" /> Your access code</p>
         <p className="mt-1 text-sm text-slate-600">Spotter has no passwords. Your access code is how you get back in from another phone or browser. For safety we can't show your old code again, but you can make a new one.</p>
         {code && <div className="mt-4 space-y-3"><AccessCodeCard code={code} /><p className="notice">Save this now. It won't be shown again, and your old code no longer works.</p></div>}
         <button className="btn btn-ghost mt-4" onClick={newCode} disabled={busy === "code"}>{busy === "code" ? "Working…" : code ? "Make another new code" : "Make a new access code"}</button>
@@ -61,7 +62,7 @@ export default function SettingsClient({ available, hasProfile, demo, isPlus }: 
 
       {demo && (
         <div className="card ring-2 ring-dashed ring-amber-300">
-          <p className="font-bold">🧪 Demo tools</p>
+          <p className="flex items-center gap-2 font-bold"><Icon name="flask" className="h-5 w-5 text-energy-dark" /> Demo tools</p>
           <p className="mb-3 text-sm text-slate-500">For showing Spotter off without waiting days or weeks. Hidden on a live site unless switched on.</p>
           <input className="input mb-3" placeholder="Why did you miss days? (optional, e.g. exams)" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={300} />
           <div className="grid gap-2 sm:grid-cols-3">
@@ -79,7 +80,7 @@ export default function SettingsClient({ available, hasProfile, demo, isPlus }: 
           <button className="btn btn-ghost" onClick={logout}>Log out on this device</button>
           <button className="btn !bg-red-50 !text-red-700 ring-1 ring-red-200 hover:!bg-red-100" onClick={del} disabled={busy === "delete"}>Delete my account and data</button>
         </div>
-        <p className="mt-3 text-xs text-slate-400">Logging out? Make sure you've saved your access code first. Spotter gives general guidance, not medical advice. <a className="underline" href="/legal">Terms, privacy and disclaimer</a></p>
+        <p className="mt-3 text-xs text-slate-500">Logging out? Make sure you've saved your access code first. Spotter gives general guidance, not medical advice. <a className="underline" href="/legal">Terms, privacy and disclaimer</a></p>
       </div>
     </>
   );
